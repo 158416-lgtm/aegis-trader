@@ -22,7 +22,8 @@ from pathlib import Path
 
 
 def env(name: str, default: str = "") -> str:
-    return (os.environ.get(name, default) or "").strip()
+    value = (os.environ.get(name, "") or "").strip()
+    return value if value else default
 
 
 DRY = env("AEGIS_DRY_RUN") in {"1", "true", "yes", "on"}
@@ -38,6 +39,9 @@ FOMO = env("AEGIS_GHA_FOMO", "0") in {"1", "true", "yes"} and bool(env("AEGIS_FO
 FOMO_ENRICH = int(env("AEGIS_FOMO_ENRICH", "0"))       # 0 = solo boards (ahorra créditos)
 FOMO_EVERY_HOURS = int(env("AEGIS_FOMO_EVERY_HOURS", "2"))  # cada cuántas horas corre FOMO
 HEARTBEAT_HOURS = float(env("AEGIS_HEARTBEAT_HOURS", "6"))
+
+# Modo de PRUEBA: manda una alerta de ejemplo (mismo formato) y sale.
+TEST_ALERT = env("AEGIS_TEST_ALERT", "") in {"1", "true", "yes", "on"}
 
 HB_KEY = "_meta_heartbeat"
 
@@ -113,6 +117,28 @@ def fomo_due() -> bool:
 
 def main() -> int:
     from robot.memecoin_scanner import format_alert, scan
+
+    if TEST_ALERT:
+        fake = {
+            "network": "solana",
+            "symbol": "PRUEBA-AEGIS",
+            "score": 99.0,
+            "verdict": "PRUEBA",
+            "token_address": "TEST-ALERT-0000",
+            "link": "",
+            "liquidity_usd": 123456,
+            "volume_h24": 654321,
+            "fdv_usd": 987654,
+            "age_minutes": 42,
+            "buys": 100,
+            "sells": 20,
+            "safety": "prueba",
+            "warnings": ["MENSAJE DE PRUEBA, no es una memecoin real"],
+            "reasons": ["verificación del canal Discord de Aegis"],
+        }
+        ok = post("MEMECOIN_CANDIDATE", format_alert(fake))
+        print(f"test_alert enviado={ok}")
+        return 0
 
     state = load_state()
     sent = 0

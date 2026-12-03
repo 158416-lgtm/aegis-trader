@@ -5,7 +5,17 @@ on:
     # Repo PÚBLICO => minutos de Actions ILIMITADOS y gratis. Cada 5 min
     # (el mínimo de GitHub para 'schedule').
     - cron: "*/5 * * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: "Enviar una alerta de PRUEBA al Discord (verifica el canal)"
+        type: boolean
+        default: false
+      min_score:
+        description: "Override de score mínimo (vacío = 60)"
+        type: string
+        required: false
+        default: ""
 
 # Seguridad: permisos mínimos (solo lectura del repo).
 permissions:
@@ -49,7 +59,7 @@ jobs:
           AEGIS_FOMO_API_KEY: ${{ secrets.AEGIS_FOMO_API_KEY }}
           # Parámetros de escaneo (sin secretos).
           AEGIS_MEMECOIN_NETWORKS: "solana,bsc,base"
-          AEGIS_MEMECOIN_MIN_SCORE: "60"
+          AEGIS_MEMECOIN_MIN_SCORE: ${{ inputs.min_score || '60' }}
           AEGIS_MAX_ALERTS: "5"
           AEGIS_MEMECOIN_CHECKS: "6"
           # FOMO boards activados, pero throttled para no agotar los créditos
@@ -59,4 +69,6 @@ jobs:
           AEGIS_FOMO_EVERY_HOURS: "2"
           # (b) Latido "sigo vivo" cuando no hay alertas: como máximo cada 6 h.
           AEGIS_HEARTBEAT_HOURS: "6"
+          # Modo prueba (solo en ejecución manual con test_alert=true).
+          AEGIS_TEST_ALERT: ${{ inputs.test_alert || 'false' }}
         run: python scan_once.py

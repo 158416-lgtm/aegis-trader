@@ -1,0 +1,131 @@
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - paragraph [ref=e4]: SISTEMA CUANTITATIVO
+      - heading "Aegis Trader" [level=1] [ref=e5]
+    - generic [ref=e6]:
+      - generic [ref=e7]: Datos públicos activos
+      - generic [ref=e8]: PAPER LOCAL
+      - button "Iniciar robot" [ref=e9] [cursor=pointer]
+  - main [ref=e10]:
+    - generic [ref=e11]:
+      - generic [ref=e12]:
+        - paragraph [ref=e13]: CONFIGURACIÓN DEL MERCADO
+        - generic [ref=e14]:
+          - generic [ref=e15]:
+            - generic [ref=e16]: Buscar contrato
+            - combobox "Buscar contrato" [active] [ref=e17]: BTCUSDT
+          - generic [ref=e18]:
+            - generic [ref=e19]: Temporalidad de velas
+            - combobox "Temporalidad de velas" [ref=e20]:
+              - option "1m"
+              - option "3m"
+              - option "5m"
+              - option "15m"
+              - option "30m"
+              - option "1h"
+              - option "2h"
+              - option "4h" [selected]
+              - option "6h"
+              - option "8h"
+              - option "12h"
+              - option "1d"
+          - button "Cambiar mercado" [ref=e21] [cursor=pointer]
+      - generic [ref=e22]:
+        - generic [ref=e23]:
+          - text: Datos
+          - strong [ref=e24]: Binance Futures
+        - generic [ref=e25]:
+          - text: Cuenta Binance
+          - strong [ref=e26]: No conectada
+        - generic [ref=e27]:
+          - text: Ejecución
+          - strong [ref=e28]: Paper local
+    - generic [ref=e29]:
+      - article [ref=e30]:
+        - generic [ref=e31]: Capital simulado
+        - strong [ref=e32]: 1.000,00
+        - generic [ref=e33]: USDT
+      - article [ref=e34]:
+        - generic [ref=e35]: PnL realizado
+        - strong [ref=e36]: +0,00 USDT
+        - generic [ref=e37]: Incluye costos simulados
+      - article [ref=e38]:
+        - generic [ref=e39]: Riesgo por operación
+        - strong [ref=e40]: 0,5%
+        - generic [ref=e41]: Límite diario 2%
+      - article [ref=e42]:
+        - generic [ref=e43]: Señal actual
+        - strong [ref=e44]: ESPERAR
+        - generic [ref=e45]: Régimen LATERAL
+    - generic [ref=e46]:
+      - article [ref=e47]:
+        - generic [ref=e48]:
+          - generic [ref=e49]:
+            - paragraph [ref=e50]: MERCADO
+            - heading [level=2] [ref=e114]:
+              - text: ETHUSDT
+              - emphasis [ref=e52]: 1h
+          - generic [ref=e53]:
+            - strong [ref=e54]: 1.916,33
+            - text: Actualizado 8:19:19 p. m.
+      - complementary [ref=e56]:
+        - generic [ref=e57]:
+          - generic [ref=e58]:
+            - paragraph [ref=e59]: MOTOR EXPLICABLE
+            - heading "Decisión" [level=2] [ref=e60]
+          - generic [ref=e61]: 2/5
+        - generic [ref=e62]: ESPERAR
+        - list [ref=e63]:
+          - listitem [ref=e120]: "Falta: EMA20 sobre EMA50 y ascendiendo"
+          - listitem [ref=e121]: "Falta: Cierre supera el máximo de 20 velas"
+          - listitem [ref=e122]: "Falta: Volumen superior a su media"
+        - generic [ref=e64]:
+          - generic [ref=e65]:
+            - text: Stop calculado
+            - strong [ref=e66]: —
+          - generic [ref=e67]:
+            - text: Objetivo
+            - strong [ref=e68]: —
+        - paragraph [ref=e69]: Las señales se calculan con velas cerradas. Una señal no garantiza una operación rentable.
+    - generic [ref=e70]:
+      - article [ref=e71]:
+        - generic [ref=e73]:
+          - paragraph [ref=e74]: EXPOSICIÓN
+          - heading "Posición" [level=2] [ref=e75]
+        - generic [ref=e76]: No hay posición abierta
+      - article [ref=e77]:
+        - generic [ref=e78]:
+          - generic [ref=e79]:
+            - paragraph [ref=e80]: PRUEBA HISTÓRICA
+            - heading "Backtest rápido" [level=2] [ref=e81]
+          - button "Ejecutar" [ref=e82] [cursor=pointer]
+        - generic [ref=e83]: Usa las últimas 1.000 velas e incluye comisión y deslizamiento.
+    - generic [ref=e84]:
+      - generic [ref=e85]:
+        - generic [ref=e86]:
+          - paragraph [ref=e87]: SEGUNDA OPINIÓN · SIN AUTORIDAD DE EJECUCIÓN
+          - heading "Revisión IA" [level=2] [ref=e88]
+        - generic [ref=e89]:
+          - generic [ref=e90]: No configurada
+          - button "Revisar señal" [disabled] [ref=e91] [cursor=pointer]
+      - generic [ref=e92]: Agrega OPENAI_API_KEY al iniciar el programa. Las reglas continúan funcionando sin IA.
+    - generic [ref=e93]:
+      - generic [ref=e95]:
+        - paragraph [ref=e96]: AUDITORÍA
+        - heading "Operaciones simuladas" [level=2] [ref=e97]
+      - table [ref=e99]:
+        - rowgroup [ref=e100]:
+          - row [ref=e101]:
+            - columnheader "Mercado" [ref=e102]
+            - columnheader "Lado" [ref=e103]
+            - columnheader "Entrada" [ref=e104]
+            - columnheader "Salida" [ref=e105]
+            - columnheader "Motivo" [ref=e106]
+            - columnheader "Resultado" [ref=e107]
+        - rowgroup [ref=e108]:
+          - row [ref=e123]:
+            - cell "Todavía no hay operaciones" [ref=e124]
+  - contentinfo [ref=e111]:
+    - generic [ref=e112]: Aegis Trader · versión educativa
+    - generic [ref=e113]: Modo real bloqueado por diseño

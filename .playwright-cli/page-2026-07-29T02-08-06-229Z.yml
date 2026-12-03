@@ -1,0 +1,156 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - paragraph [ref=e4]: SISTEMA CUANTITATIVO
+      - heading "Aegis Trader" [level=1] [ref=e5]
+    - generic [ref=e6]:
+      - generic [ref=e7]: Datos públicos activos
+      - generic [ref=e8]: PAPER LOCAL
+      - button "Iniciar robot" [ref=e9] [cursor=pointer]
+  - main [ref=e10]:
+    - generic [ref=e11]:
+      - generic [ref=e12]:
+        - paragraph [ref=e13]: CONFIGURACIÓN DEL MERCADO
+        - generic [ref=e14]:
+          - generic [ref=e15]:
+            - generic [ref=e16]: Buscar contrato
+            - combobox "Buscar contrato" [ref=e17]: BTCUSDT
+          - generic [ref=e18]:
+            - generic [ref=e19]: Temporalidad de velas
+            - combobox "Temporalidad de velas" [ref=e20]:
+              - option "1m"
+              - option "3m"
+              - option "5m"
+              - option "15m"
+              - option "30m"
+              - option "1h"
+              - option "2h"
+              - option "4h" [selected]
+              - option "6h"
+              - option "8h"
+              - option "12h"
+              - option "1d"
+          - button "Cambiar mercado" [ref=e21] [cursor=pointer]
+      - generic [ref=e22]:
+        - generic [ref=e23]:
+          - text: Datos
+          - strong [ref=e24]: Binance Futures
+        - generic [ref=e25]:
+          - text: Cuenta Binance
+          - strong [ref=e26]: No conectada
+        - generic [ref=e27]:
+          - text: Ejecución
+          - strong [ref=e28]: Paper local
+    - generic [ref=e29]:
+      - generic [ref=e30]:
+        - generic [ref=e31]:
+          - paragraph [ref=e32]: CONEXIÓN SEGURA · SOLO FUTURES TESTNET
+          - heading "Cuenta Binance de prueba" [level=2] [ref=e33]
+        - generic [ref=e34]: No configurada
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - generic [ref=e37]: API Key Testnet
+          - textbox "API Key Testnet" [ref=e38]:
+            - /placeholder: Pega tu API Key Testnet
+        - generic [ref=e39]:
+          - generic [ref=e40]: API Secret Testnet
+          - textbox "API Secret Testnet" [ref=e41]:
+            - /placeholder: Pega tu secreto Testnet
+        - generic [ref=e42]:
+          - generic [ref=e43]: Apalancamiento
+          - combobox "Apalancamiento" [ref=e44]:
+            - option "1x"
+            - option "2x" [selected]
+            - option "3x"
+            - option "4x"
+            - option "5x"
+        - button "Conectar Testnet" [ref=e45] [cursor=pointer]
+        - button "Desconectar" [disabled] [ref=e46]
+      - paragraph [ref=e47]: Las claves permanecen únicamente en la memoria de este proceso y se eliminan al cerrar Aegis o pulsar Desconectar. No uses claves de Binance real.
+    - generic [ref=e48]:
+      - article [ref=e49]:
+        - generic [ref=e50]: Capital simulado
+        - strong [ref=e51]: 1.000,00
+        - generic [ref=e52]: USDT
+      - article [ref=e53]:
+        - generic [ref=e54]: PnL realizado
+        - strong [ref=e55]: +0,00 USDT
+        - generic [ref=e56]: Incluye costos simulados
+      - article [ref=e57]:
+        - generic [ref=e58]: Riesgo por operación
+        - strong [ref=e59]: 0,5%
+        - generic [ref=e60]: Límite diario 2%
+      - article [ref=e61]:
+        - generic [ref=e62]: Señal actual
+        - strong [ref=e63]: ESPERAR
+        - generic [ref=e64]: Régimen BAJISTA
+    - generic [ref=e65]:
+      - article [ref=e66]:
+        - generic [ref=e67]:
+          - generic [ref=e68]:
+            - paragraph [ref=e69]: MERCADO
+            - heading [level=2] [ref=e70]:
+              - text: BTCUSDT
+              - emphasis [ref=e71]: 4h
+          - generic [ref=e72]:
+            - strong [ref=e73]: 63.903,60
+            - text: Actualizado 9:07:51 p. m.
+      - complementary [ref=e75]:
+        - generic [ref=e76]:
+          - generic [ref=e77]:
+            - paragraph [ref=e78]: MOTOR EXPLICABLE
+            - heading "Decisión" [level=2] [ref=e79]
+          - generic [ref=e80]: 3/5
+        - generic [ref=e81]: ESPERAR
+        - list [ref=e82]:
+          - listitem [ref=e83]: "Falta: Cierre rompe el mínimo de 20 velas"
+          - listitem [ref=e84]: "Falta: Volumen superior a su media"
+        - generic [ref=e85]:
+          - generic [ref=e86]:
+            - text: Stop calculado
+            - strong [ref=e87]: —
+          - generic [ref=e88]:
+            - text: Objetivo
+            - strong [ref=e89]: —
+        - paragraph [ref=e90]: Las señales se calculan con velas cerradas. Una señal no garantiza una operación rentable.
+    - generic [ref=e91]:
+      - article [ref=e92]:
+        - generic [ref=e94]:
+          - paragraph [ref=e95]: EXPOSICIÓN
+          - heading "Posición" [level=2] [ref=e96]
+        - generic [ref=e97]: No hay posición abierta
+      - article [ref=e98]:
+        - generic [ref=e99]:
+          - generic [ref=e100]:
+            - paragraph [ref=e101]: PRUEBA HISTÓRICA
+            - heading "Backtest rápido" [level=2] [ref=e102]
+          - button "Ejecutar" [ref=e103] [cursor=pointer]
+        - generic [ref=e104]: Usa las últimas 1.000 velas e incluye comisión y deslizamiento.
+    - generic [ref=e105]:
+      - generic [ref=e106]:
+        - generic [ref=e107]:
+          - paragraph [ref=e108]: SEGUNDA OPINIÓN · SIN AUTORIDAD DE EJECUCIÓN
+          - heading "Revisión IA" [level=2] [ref=e109]
+        - generic [ref=e110]:
+          - generic [ref=e111]: No configurada
+          - button "Revisar señal" [disabled] [ref=e112]
+      - generic [ref=e113]: Agrega OPENAI_API_KEY al iniciar el programa. Las reglas continúan funcionando sin IA.
+    - generic [ref=e114]:
+      - generic [ref=e116]:
+        - paragraph [ref=e117]: AUDITORÍA
+        - heading "Operaciones simuladas" [level=2] [ref=e118]
+      - table [ref=e120]:
+        - rowgroup [ref=e121]:
+          - row [ref=e122]:
+            - columnheader "Mercado" [ref=e123]
+            - columnheader "Lado" [ref=e124]
+            - columnheader "Entrada" [ref=e125]
+            - columnheader "Salida" [ref=e126]
+            - columnheader "Motivo" [ref=e127]
+            - columnheader "Resultado" [ref=e128]
+        - rowgroup [ref=e129]:
+          - row [ref=e130]:
+            - cell "Todavía no hay operaciones" [ref=e131]
+  - contentinfo [ref=e132]:
+    - generic [ref=e133]: Aegis Trader · versión educativa
+    - generic [ref=e134]: Modo real bloqueado por diseño

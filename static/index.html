@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aegis Trader</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">SISTEMA CUANTITATIVO</p>
+      <h1>Aegis <span>Trader</span></h1>
+    </div>
+    <div class="status-line">
+      <span id="connection" class="pill">Conectando</span>
+      <span id="modeBadge" class="pill paper">PAPER LOCAL</span>
+      <button id="toggle" class="primary">Iniciar robot</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel status-strip">
+      <article class="metric">
+        <span id="equityLabel">Capital</span>
+        <strong id="equity">—</strong>
+        <small>USDT</small>
+      </article>
+      <article class="metric">
+        <span>Ganancia / pérdida</span>
+        <strong id="pnl">—</strong>
+        <small id="pnlNote">Incluye costos</small>
+      </article>
+      <article class="metric">
+        <span>Posiciones abiertas</span>
+        <strong id="openPositions">0</strong>
+        <small id="positionCountNote">En todos los símbolos</small>
+      </article>
+      <article class="metric">
+        <span>Riesgo por operación</span>
+        <strong id="risk">—</strong>
+        <small>Límite diario 2%</small>
+      </article>
+      <article class="metric">
+        <span>Señal actual</span>
+        <strong id="action">—</strong>
+        <small id="regime">Esperando datos</small>
+      </article>
+    </section>
+
+    <section class="workspace">
+      <article class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">MERCADO</p>
+            <h2><span id="symbol">BTCUSDT</span> <em id="interval">15m</em></h2>
+          </div>
+          <div class="price-wrap">
+            <strong id="price">—</strong>
+            <span id="updated">Sin actualizar</span>
+          </div>
+        </div>
+        <canvas id="chart"></canvas>
+      </article>
+
+      <aside class="panel decision">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">DECISIÓN DE LA ESTRATEGIA</p>
+            <h2>Qué hacer</h2>
+          </div>
+          <span id="score" class="score">0/5</span>
+        </div>
+        <div id="decisionBadge" class="decision-badge wait">ESPERAR</div>
+        <ul id="reasons"></ul>
+        <div class="levels">
+          <div><span>Stop de protección</span><strong id="stop">—</strong></div>
+          <div><span>Objetivo de ganancia</span><strong id="target">—</strong></div>
+        </div>
+        <p class="guard">Las señales se calculan con velas cerradas. Una señal no garantiza una operación rentable.</p>
+      </aside>
+    </section>
+
+    <section class="panel position-panel">
+      <div class="panel-head">
+        <div><p class="eyebrow">OPERACIÓN ACTUAL</p><h2>Posición</h2></div>
+        <div class="position-actions">
+          <span id="positionPnlTotal" class="position-pnl-total" hidden></span>
+          <button id="closeAllPositions" class="danger" disabled>Pausar y cerrar todo</button>
+        </div>
+      </div>
+      <div id="position" class="empty">No hay posición abierta</div>
+    </section>
+
+    <section class="market-toolbar panel">
+      <div>
+        <p class="eyebrow">MERCADO A OPERAR</p>
+        <div class="market-controls">
+          <label>
+            <span>Buscar contrato</span>
+            <input id="marketSearch" list="marketOptions" placeholder="BTCUSDT" autocomplete="off">
+            <datalist id="marketOptions"></datalist>
+          </label>
+          <label>
+            <span>Temporalidad de velas</span>
+            <select id="intervalSelect"></select>
+          </label>
+          <button id="applyMarket" class="primary">Cambiar mercado</button>
+        </div>
+      </div>
+      <div class="connection-grid">
+        <div><span>Datos</span><strong id="dataSource">Públicos</strong></div>
+        <div><span>Cuenta Binance</span><strong id="accountStatus">No conectada</strong></div>
+        <div><span>Ejecución</span><strong id="executionStatus">Paper local</strong></div>
+      </div>
+    </section>
+
+    <section class="panel settings-panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">CONFIGURACIÓN DEL BOT · SE GUARDA EN SQLITE</p>
+          <h2>Ajustes del día a día</h2>
+        </div>
+        <span id="settingsStatus" class="pill">Cargando</span>
+      </div>
+
+      <div class="settings-sections">
+        <div class="settings-section">
+          <p class="eyebrow">MERCADO</p>
+          <div class="credential-form settings-form">
+            <label>
+              <span>Símbolos a operar</span>
+              <input id="settingsSymbols" list="marketOptions" placeholder="BTCUSDT,PAXGUSDT" autocomplete="off">
+            </label>
+          </div>
+          <div class="symbol-intervals">
+            <p class="symbol-intervals-title">Temporalidad de cada símbolo</p>
+            <div id="symbolIntervalList" class="symbol-interval-list"></div>
+            <p class="symbol-intervals-hint">Cada símbolo puede tener su propia temporalidad. El símbolo principal del gráfico se cambia arriba en "Cambiar mercado".</p>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <p class="eyebrow">MONEDAS NUEVAS · EVALUADOR</p>
+          <div class="credential-form settings-form">
+            <button id="runScreener" class="primary" type="button">Evaluar monedas nuevas</button>
+            <span id="screenerStatus" class="pill">Sin evaluar</span>
+          </div>
+          <div id="screenerList" class="ema-strategy-list">
+            <p class="empty">Pulsa "Evaluar" para detectar monedas con subida de volumen y validar si son operables.</p>
+          </div>
+          <p class="symbol-intervals-hint">
+            El evaluador detecta monedas con picos de volumen y las valida con backtest
+            (excluye el pump inicial del listado). Solo propone las APTA. Las memecoins
+            tienen riesgo alto: revisa antes de añadir.
+          </p>
+        </div>
+
+        <div class="settings-section">
+          <p class="eyebrow">MEMECOINS NUEVAS · DEX (ON-CHAIN)</p>
+          <div class="credential-form settings-form">
+            <button id="runMemecoins" class="primary" type="button">Buscar memecoins nuevas</button>
+            <span id="memecoinStatus" class="pill">Sin buscar</span>
+          </div>
+          <div id="memecoinList" class="ema-strategy-list">
+            <p class="empty">Analiza pools nuevos en Solana/BSC/Base (GeckoTerminal + RugCheck). Solo alerta, no opera.</p>
+          </div>
+          <p class="symbol-intervals-hint">
+            Detecta tokens recién lanzados en DEX <strong>antes de que lleguen a exchanges</strong>,
+            filtra rugs (auditoría RugCheck), lavado de volumen y monedas ya bombeadas.
+            El bot avisa por Discord las que superan la puntuación. Riesgo muy alto:
+            muchas memecoins caen a cero — usa riesgo mínimo.
+          </p>
+        </div>
+
+        <div class="settings-section">
+          <p class="eyebrow">FOMO · TENDENCIAS ANTES DEL PUMP (API)</p>
+          <div class="credential-form settings-form">
+            <button id="runFomo" class="primary" type="button">Buscar en FOMO</button>
+            <span id="fomoStatus" class="pill">Sin buscar</span>
+          </div>
+          <div id="fomoList" class="ema-strategy-list">
+            <p class="empty">Requiere AEGIS_FOMO_API_KEY (gratis en fomoapi.io/dashboard). Analiza los boards graduated/trending de FOMO con market cap, holders, top 10 y devs.</p>
+          </div>
+          <p class="symbol-intervals-hint">
+            Usa la API de <strong>FOMO</strong> (la app social de memecoins): boards de tokens
+            early-stage (<em>graduated</em>, típicamente bajo $1M de market cap), holders,
+            concentración del top 10, flujo neto de compra y posición del dev.
+            Solo alerta por Discord, no opera.
+          </p>
+        </div>
+
+        <div class="settings-section">
+          <p class="eyebrow">SEGUNDA ESTRATEGIA · REVERSIÓN A LA MEDIA</p>
+          <div class="credential-form settings-form">
+            <label>
+              <span>Símbolos para reversión</span>
+              <input id="settingsReversion" list="marketOptions" placeholder="BTCUSDT,ETHUSDT" autocomplete="off">
+            </label>
+            <label>
+              <span>Temporalidad de reversión</span>
+              <select id="settingsReversionInterval">
+                <option value="15m">15m</option>
+                <option value="1h" selected>1h</option>
+                <option value="4h">4h</option>
+              </select>
+            </label>
+          </div>
+          <p class="symbol-intervals-hint">
+            La reversión compra caídas (RSI sobrevendido) y vende subidas (RSI sobrecomprado).
+            Complementa a la ruptura: opera en temporalidad corta y en símbolos líquidos
+            (BTC, ETH). Nunca abre posición si la ruptura ya tiene una en ese símbolo.
+          </p>
+        </div>
+
+        <div class="settings-section">
+          <p class="eyebrow">TERCERA ESTRATEGIA · CRUCE DE EMA</p>
+          <div id="emaStrategyList" class="ema-strategy-list">
+            <p class="empty">Cargando estrategias EMA…</p>
+          </div>
+          <p class="symbol-intervals-hint">
+            El cruce de EMA entra cuando la media rápida cruza la lenta (LONG si cruza
+            arriba, SHORT si cruza abajo). Configuraciones validadas: EMA 5/13 en ZEC
+            (4h) y EMA 9/21 en BTC (1h). Comparte el límite de 1 posición por símbolo
+            con las demás estrategias.
+          </p>
+        </div>
+
+        <div class="settings-section">
+          <p class="eyebrow">ENTRADA ANTICIPADA · RUPTURA INTRABARRA</p>
+          <div class="credential-form settings-form">
+            <label>
+              <span>Símbolos con entrada intrabarra</span>
+              <input id="settingsIntrabar" list="marketOptions" placeholder="BTCUSDT,SOLUSDT" autocomplete="off">
+            </label>
+          </div>
+          <p class="symbol-intervals-hint">
+            La ruptura intrabarra detecta el quiebre en la vela EN CURSO (sin esperar
+            a que cierre) y entra antes, evitando perseguir el movimiento. Validada
+            en 250 días con walk-forward: BTC y SOL mejoran (detecta la dirección
+            antes). ADA, ZEC, ETH y BNB empeoran, por eso NO se activan ahí.
+          </p>
+        </div>
+
+        <div class="settings-section">
+          <p class="eyebrow">CUARTA ESTRATEGIA · RUPTURA EN ACCIONES</p>
+          <div id="stockStrategyList" class="ema-strategy-list">
+            <p class="empty">Cargando estrategias de acciones…</p>
+          </div>
+          <div class="credential-form settings-form">
+            <label>
+              <span>Acciones con entrada intrabarra</span>
+              <input id="settingsStockIntrabar" list="marketOptions" placeholder="QQQUSDT" autocomplete="off">
+            </label>
+          </div>
+          <p class="symbol-intervals-hint">
+            Ruptura con perfil exigente (score 5, rr 2.0) para acciones tokenizadas
+            líquidas (MU, QQQ). Validada en 250 días: MU rentable en 3/3 segmentos,
+            QQQ en 2/3. Diversifica al cripto (baja correlación). Comparte el límite
+            de 1 posición por símbolo. La entrada intrabarra en acciones está
+            validada en QQQ 4h (proxy NASDAQ, mejora el doble) pero empeora MU.
+          </p>
+        </div>
+
+        <div class="settings-section">
+          <p class="eyebrow">RIESGO</p>
+          <div class="credential-form settings-form">
+            <label>
+              <span>Riesgo por operación</span>
+              <select id="settingsRiskPerTrade">
+                <option value="0.0025">0,25%</option>
+                <option value="0.005">0,50%</option>
+                <option value="0.0075">0,75%</option>
+                <option value="0.01">1,00%</option>
+                <option value="0.015">1,50%</option>
+              </select>
+            </label>
+            <label>
+              <span>Límite de pérdida diaria</span>
+              <select id="settingsDailyLoss">
+                <option value="0.01">1%</option>
+                <option value="0.02">2%</option>
+                <option value="0.03">3%</option>
+                <option value="0.05">5%</option>
+              </select>
+            </label>
+            <label>
+              <span>Entradas por día</span>
+              <input id="settingsMaxEntries" type="number" min="1" max="50" placeholder="5">
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <p class="eyebrow">POSICIONES Y SALIDAS</p>
+          <div class="credential-form settings-form">
+            <label>
+              <span>Posiciones simultáneas</span>
+              <select id="settingsParallel">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+              </select>
+            </label>
+            <label>
+              <span>Velas de espera tras stop</span>
+              <input id="settingsCooldown" type="number" min="0" max="50" placeholder="4">
+            </label>
+            <label>
+              <span>Take profit en USDT (opcional)</span>
+              <input id="settingsTakeProfitUsdt" type="number" min="0" step="0.01" placeholder="0 = automático">
+            </label>
+            <label>
+              <span>Stop loss en USDT (opcional)</span>
+              <input id="settingsStopLossUsdt" type="number" min="0" step="0.01" placeholder="0 = automático">
+            </label>
+            <label class="settings-toggle">
+              <span>Stop dinámico (trailing)</span>
+              <input id="settingsTrailing" type="checkbox">
+            </label>
+            <label>
+              <span>Activación trailing (ATR)</span>
+              <input id="settingsTrailingActivation" type="number" step="0.1" min="0.1" max="10" placeholder="1.5">
+            </label>
+            <label>
+              <span>Distancia trailing (ATR)</span>
+              <input id="settingsTrailingDistance" type="number" step="0.1" min="0.1" max="10" placeholder="1.0">
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <p class="eyebrow">ESTRATEGIA</p>
+          <div class="credential-form settings-form">
+            <label>
+              <span>Volumen mínimo (multiplicador)</span>
+              <input id="settingsVolume" type="number" step="0.1" min="1" max="5" placeholder="1.5">
+            </label>
+            <label>
+              <span>Pendiente de tendencia (velas)</span>
+              <input id="settingsSlope" type="number" min="2" max="50" placeholder="5">
+            </label>
+            <label class="settings-toggle">
+              <span>Stop de estructura</span>
+              <input id="settingsStructureStop" type="checkbox">
+            </label>
+            <label>
+              <span>Ventana de estructura</span>
+              <input id="settingsStructurePeriod" type="number" min="1" max="50" placeholder="10">
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-save-row">
+        <button id="saveSettings" class="primary">Guardar ajustes</button>
+        <span id="settingsSaved" class="settings-saved" hidden>✓ Guardado y aplicado</span>
+      </div>
+      <p class="guard">
+        El primer símbolo es el principal (el del gráfico). Quitar el símbolo principal
+        requiere pausar el robot y no tener posiciones abiertas. Los cambios se aplican
+        al instante, sin reiniciar.
+      </p>
+    </section>
+
+    <section class="panel credentials-panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">CUENTA DE PRÁCTICA · FUTURES TESTNET</p>
+          <h2>Conectar cuenta de prueba</h2>
+        </div>
+        <span id="credentialsStatus" class="pill">No configurada</span>
+      </div>
+      <div class="credential-form">
+        <label>
+          <span>API Key Testnet</span>
+          <input id="testnetApiKey" type="password" autocomplete="off" placeholder="Pega tu API Key Testnet">
+        </label>
+        <label>
+          <span>API Secret Testnet</span>
+          <input id="testnetApiSecret" type="password" autocomplete="new-password" placeholder="Pega tu secreto Testnet">
+        </label>
+        <label>
+          <span>Apalancamiento</span>
+          <select id="testnetLeverage">
+            <option value="1">1x</option>
+            <option value="2" selected>2x</option>
+            <option value="3">3x</option>
+            <option value="4">4x</option>
+            <option value="5">5x</option>
+          </select>
+        </label>
+        <button id="connectTestnet" class="primary">Conectar Testnet</button>
+        <button id="disconnectTestnet" class="danger" disabled>Desconectar</button>
+      </div>
+      <p class="guard">
+        Las claves permanecen únicamente en la memoria de este proceso y se eliminan al cerrar
+        Aegis o pulsar Desconectar. No uses claves de Binance real.
+      </p>
+    </section>
+
+    <section id="testnetPanel" class="panel testnet-panel" hidden>
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">CONTROL DE LA CUENTA DE PRUEBA</p>
+          <h2>Armar y supervisar</h2>
+        </div>
+        <div class="testnet-actions">
+          <span id="streamStatus" class="pill">Stream detenido</span>
+          <button id="reconcileTestnet">Reconciliar</button>
+          <button id="testAlerts">Probar alertas</button>
+          <button id="armTestnet">Armar Testnet</button>
+          <button id="disarmTestnet">Desarmar</button>
+          <button id="holdDisarmed" class="danger" disabled>Mantener desarmado</button>
+          <button id="emergencyStop" class="danger">Emergencia</button>
+        </div>
+      </div>
+      <div class="connection-grid testnet-grid">
+        <div><span>Motor</span><strong id="testnetEngineStatus">Desarmado</strong></div>
+        <div><span>Saldo Testnet</span><strong id="testnetBalance">—</strong></div>
+        <div><span>Posiciones</span><strong id="testnetPositions">0</strong></div>
+        <div><span>Órdenes normales</span><strong id="testnetOrders">0</strong></div>
+        <div><span>Stops/objetivos</span><strong id="testnetAlgoOrders">0</strong></div>
+        <div><span>Última reconciliación</span><strong id="lastReconcile">—</strong></div>
+        <div><span>Desfase del reloj</span><strong id="clockOffset">—</strong></div>
+        <div><span>Última ejecución</span><strong id="executionLatency">—</strong></div>
+        <div><span>Reconexiones stream</span><strong id="streamReconnects">0</strong></div>
+        <div><span>Alertas externas</span><strong id="alertsStatus">No configuradas</strong></div>
+      </div>
+      <p id="testnetError" class="guard">Testnet utiliza exclusivamente fondos ficticios.</p>
+      <div id="testnetOrderList" class="testnet-order-list"></div>
+    </section>
+
+    <details class="panel advanced-vault">
+      <summary>Funciones avanzadas · producción real, IA, memoria y auditoría</summary>
+
+      <details class="panel live-vault">
+        <summary>Consultar cuenta real (solo lectura)</summary>
+        <div class="live-warning">
+          <strong>DINERO REAL — SOLO CONSULTA</strong>
+          <p>
+            Esta conexión muestra saldo y posiciones reales, pero no puede crear, cancelar
+            ni modificar órdenes. Usa una API Key independiente, sin retiros ni trading,
+            y restringida a la IP de este equipo.
+          </p>
+        </div>
+        <div class="credential-form live-form">
+          <label>
+            <span>API Key real</span>
+            <input id="liveApiKey" type="password" autocomplete="off" placeholder="API Key de Binance real">
+          </label>
+          <label>
+            <span>API Secret real</span>
+            <input id="liveApiSecret" type="password" autocomplete="new-password" placeholder="Secreto de Binance real">
+          </label>
+          <label>
+            <span>Confirmación</span>
+            <input id="liveConfirmation" autocomplete="off" placeholder="SOLO LECTURA REAL">
+          </label>
+          <button id="connectLiveReadOnly" class="danger">Conectar solo lectura</button>
+          <button id="disconnectLiveReadOnly" disabled>Desconectar</button>
+        </div>
+        <label class="risk-ack">
+          <input id="liveRiskAck" type="checkbox">
+          Entiendo que son credenciales reales y confirmo que la clave no tiene permisos
+          de trading ni retiros.
+        </label>
+        <div class="connection-grid live-account-grid">
+          <div><span>Estado</span><strong id="liveAccountStatus">No conectada</strong></div>
+          <div><span>Saldo wallet real</span><strong id="liveWalletBalance">—</strong></div>
+          <div><span>Disponible real</span><strong id="liveAvailableBalance">—</strong></div>
+          <div><span>PnL no realizado</span><strong id="liveUnrealizedPnl">—</strong></div>
+          <div><span>Posiciones reales</span><strong id="livePositions">0</strong></div>
+          <div><span>Autoridad</span><strong>SOLO LECTURA</strong></div>
+        </div>
+        <p id="liveAccountError" class="guard">
+          Las credenciales reales permanecen únicamente en memoria y se borran al desconectar
+          o cerrar Aegis.
+        </p>
+      </details>
+
+      <details class="panel readiness-panel">
+        <summary>Preparación para producción (dinero real bloqueado)</summary>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">PUERTA DE SEGURIDAD · DINERO REAL BLOQUEADO</p>
+            <h2>Requisitos estadísticos</h2>
+          </div>
+          <span id="readinessStatus" class="pill">Recolectando datos</span>
+        </div>
+        <div id="readinessChecks" class="readiness-checks">
+          <p class="empty">Calculando requisitos estadísticos y operativos…</p>
+        </div>
+        <p id="readinessWarning" class="guard">
+          Cumplir los requisitos no activa órdenes reales: solamente habilitará una revisión humana posterior.
+        </p>
+      </details>
+
+      <details id="productionVault" class="panel production-vault" hidden>
+        <summary>Ejecución automática con dinero real (restringido)</summary>
+        <div class="live-warning production-warning">
+          <strong>RIESGO DE PÉRDIDA REAL</strong>
+          <p>
+            Esta sección puede otorgar permiso para crear y cerrar órdenes reales.
+            Cumplir estadísticas no garantiza rentabilidad. Usa una clave independiente,
+            sin retiros, restringida por IP y empieza con un límite nominal pequeño.
+          </p>
+        </div>
+
+        <div id="productionApprovalForm">
+          <p class="eyebrow">1 · APROBACIÓN HUMANA Y LÍMITES DUROS</p>
+          <div class="credential-form production-form">
+            <label><span>Máximo nominal por posición (USDT)</span><input id="productionMaxNotional" type="number" min="5" max="1000" value="50"></label>
+            <label><span>Riesgo por operación</span>
+              <select id="productionRisk"><option value="0.001">0,10%</option><option value="0.0025">0,25%</option></select>
+            </label>
+            <label><span>Apalancamiento máximo</span>
+              <select id="productionLeverage"><option value="1">1x</option><option value="2">2x</option></select>
+            </label>
+            <label><span>Confirmación</span><input id="productionApprovalPhrase" autocomplete="off" placeholder="SOLICITO HABILITAR PRODUCCION REAL"></label>
+            <button id="approveProduction" class="danger">Aprobar límites</button>
+            <button id="revokeProduction" disabled>Revocar</button>
+          </div>
+          <label class="risk-ack"><input id="productionApprovalAck" type="checkbox">Entiendo que puedo perder dinero real y que estos límites no garantizan ganancias.</label>
+        </div>
+
+        <div class="production-divider"></div>
+        <p class="eyebrow">2 · CREDENCIALES EN MEMORIA Y CONTROL DE SESIÓN</p>
+        <div class="credential-form production-connect-form">
+          <label><span>API Key real con permiso Futures</span><input id="productionApiKey" type="password" autocomplete="off"></label>
+          <label><span>API Secret real</span><input id="productionApiSecret" type="password" autocomplete="new-password"></label>
+          <label><span>Confirmación de conexión</span><input id="productionConnectPhrase" autocomplete="off" placeholder="CONECTAR EJECUCION REAL"></label>
+          <button id="connectProduction" class="danger" disabled>Conectar ejecución real</button>
+          <button id="disconnectProduction" disabled>Desconectar</button>
+        </div>
+        <label class="risk-ack"><input id="productionConnectAck" type="checkbox">Confirmo que la clave no permite retiros y está restringida por IP.</label>
+
+        <div class="testnet-actions production-actions">
+          <span id="productionEngineStatus" class="pill">Bloqueado</span>
+          <button id="reconcileProduction" disabled>Reconciliar</button>
+          <button id="armProduction" class="danger" disabled>Armar dinero real</button>
+          <button id="disarmProduction" disabled>Desarmar</button>
+          <button id="emergencyProduction" class="danger" disabled>Emergencia real</button>
+        </div>
+        <div class="connection-grid live-account-grid">
+          <div><span>Autorización</span><strong id="productionAuthorization">No aprobada</strong></div>
+          <div><span>Saldo real</span><strong id="productionBalance">—</strong></div>
+          <div><span>Posiciones</span><strong id="productionPositions">0</strong></div>
+          <div><span>Órdenes</span><strong id="productionOrders">0</strong></div>
+          <div><span>Protecciones</span><strong id="productionAlgoOrders">0</strong></div>
+          <div><span>Límite nominal</span><strong id="productionLimit">—</strong></div>
+        </div>
+        <p id="productionError" class="guard">La ejecución real permanece bloqueada.</p>
+      </details>
+
+      <details class="panel">
+        <summary>Prueba histórica (backtest) y auditoría de operaciones</summary>
+        <div class="lower-grid">
+          <article class="panel">
+            <div class="panel-head">
+              <div><p class="eyebrow">PRUEBA HISTÓRICA</p><h2>Backtest rápido</h2></div>
+              <button id="backtest">Ejecutar</button>
+            </div>
+            <div id="backtestResults" class="empty">Usa las últimas 1.000 velas e incluye comisión y deslizamiento.</div>
+          </article>
+
+          <article class="panel trades-panel">
+            <div class="panel-head">
+              <div><p class="eyebrow">AUDITORÍA</p><h2 id="tradesTitle">Operaciones</h2></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr id="tradesHead"><th>Mercado</th><th>Lado</th><th>Entrada</th><th>Salida</th><th>Motivo</th><th>Resultado</th></tr></thead>
+                <tbody id="trades"><tr><td colspan="6" class="empty">Todavía no hay operaciones</td></tr></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </details>
+
+      <details class="panel ai-panel">
+        <summary>Revisión IA (segunda opinión)</summary>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">SEGUNDA OPINIÓN · SIN AUTORIDAD DE EJECUCIÓN</p>
+            <h2>Revisión IA</h2>
+          </div>
+          <div class="ai-actions">
+            <span id="aiStatus" class="pill">No configurada</span>
+            <button id="aiReview">Revisar señal</button>
+          </div>
+        </div>
+        <details class="ai-config">
+          <summary>Configurar proveedor de IA</summary>
+          <div class="credential-form ai-config-form">
+            <label><span>Proveedor</span>
+              <select id="aiProvider">
+                <option value="openai">OpenAI</option>
+                <option value="gemini">Google Gemini</option>
+                <option value="anthropic">Anthropic Claude</option>
+                <option value="openai_compatible">Compatible con OpenAI</option>
+                <option value="ollama">Ollama local</option>
+              </select>
+            </label>
+            <label><span>Modelo</span><input id="aiModel" autocomplete="off" placeholder="Identificador del modelo"></label>
+            <label id="aiApiKeyLabel"><span>API Key</span><input id="aiApiKey" type="password" autocomplete="new-password" placeholder="Solo permanece en memoria"></label>
+            <label><span>URL base</span><input id="aiBaseUrl" type="url" autocomplete="off"></label>
+            <button id="connectAI">Conectar IA</button>
+            <button id="disconnectAI" disabled>Desconectar</button>
+          </div>
+          <p class="guard ai-guard">
+            La clave no se guarda en SQLite ni se devuelve al navegador. Los proveedores
+            remotos deben usar HTTPS; Ollama solo puede apuntar a localhost. La IA sigue
+            sin autoridad para abrir, cerrar o modificar operaciones.
+          </p>
+        </details>
+        <div id="aiResults" class="ai-empty">
+          La estrategia de reglas funciona de manera independiente. La IA solo revisa la señal cuando tú lo solicitas.
+        </div>
+      </details>
+
+      <details class="panel memory-panel">
+        <summary>Memoria de patrones (estadística histórica)</summary>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">MEMORIA ESTADÍSTICA · SIN AUTORIDAD DE EJECUCIÓN</p>
+            <h2>Patrones de operaciones</h2>
+          </div>
+          <span id="memoryStatus" class="pill">Sin muestras</span>
+        </div>
+        <div id="memoryResults" class="empty">
+          Guardará tanto ganancias como pérdidas para evitar aprender una visión sesgada del mercado.
+        </div>
+        <p class="guard">La similitud histórica es descriptiva. No modifica las reglas ni abre operaciones y debe validarse fuera de muestra.</p>
+      </details>
+    </details>
+
+    <p id="error" class="error" hidden></p>
+  </main>
+
+  <footer>
+    <span>Aegis Trader · versión educativa</span>
+    <span>Modo real bloqueado por diseño</span>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>

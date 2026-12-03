@@ -1,0 +1,168 @@
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - paragraph [ref=e4]: SISTEMA CUANTITATIVO
+      - heading "Aegis Trader" [level=1] [ref=e5]
+    - generic [ref=e6]:
+      - generic [ref=e7]: Datos públicos activos
+      - generic [ref=e8]: TESTNET
+      - button "Iniciar robot" [active] [ref=e9] [cursor=pointer]
+  - main [ref=e10]:
+    - generic [ref=e11]:
+      - generic [ref=e12]:
+        - paragraph [ref=e13]: CONFIGURACIÓN DEL MERCADO
+        - generic [ref=e14]:
+          - generic [ref=e15]:
+            - generic [ref=e16]: Buscar contrato
+            - combobox "Buscar contrato" [ref=e17]: BTCUSDT
+          - generic [ref=e18]:
+            - generic [ref=e19]: Temporalidad de velas
+            - combobox "Temporalidad de velas" [ref=e20]:
+              - option "1m"
+              - option "3m"
+              - option "5m"
+              - option "15m"
+              - option "30m"
+              - option "1h"
+              - option "2h"
+              - option "4h" [selected]
+              - option "6h"
+              - option "8h"
+              - option "12h"
+              - option "1d"
+          - button "Cambiar mercado" [ref=e21] [cursor=pointer]
+      - generic [ref=e22]:
+        - generic [ref=e23]:
+          - text: Datos
+          - strong [ref=e24]: Binance Futures
+        - generic [ref=e25]:
+          - text: Cuenta Binance
+          - strong [ref=e26]: No conectada
+        - generic [ref=e27]:
+          - text: Ejecución
+          - strong [ref=e28]: Testnet desarmada
+    - generic [ref=e29]:
+      - generic [ref=e30]:
+        - generic [ref=e31]:
+          - paragraph [ref=e32]: BINANCE FUTURES TESTNET · FONDOS FICTICIOS
+          - heading "Control de ejecución" [level=2] [ref=e33]
+        - generic [ref=e34]:
+          - generic [ref=e35]: Stream detenido
+          - button "Reconciliar" [ref=e36] [cursor=pointer]
+          - button "Armar Testnet" [disabled] [ref=e37]
+          - button "Desarmar" [disabled] [ref=e38]
+          - button "Emergencia" [disabled] [ref=e39]
+      - generic [ref=e40]:
+        - generic [ref=e41]:
+          - text: Motor
+          - strong [ref=e42]: Sin conexión
+        - generic [ref=e43]:
+          - text: Saldo Testnet
+          - strong [ref=e44]: 0,00 USDT
+        - generic [ref=e45]:
+          - text: Posiciones
+          - strong [ref=e46]: "0"
+        - generic [ref=e47]:
+          - text: Órdenes normales
+          - strong [ref=e48]: "0"
+        - generic [ref=e49]:
+          - text: Stops/objetivos
+          - strong [ref=e50]: "0"
+        - generic [ref=e51]:
+          - text: Última reconciliación
+          - strong [ref=e52]: —
+      - paragraph [ref=e53]: Faltan las claves exclusivas de Binance Futures Testnet. No hay ninguna cuenta conectada.
+    - generic [ref=e54]:
+      - article [ref=e55]:
+        - generic [ref=e56]: Saldo Binance Testnet
+        - strong [ref=e57]: 0,00
+        - generic [ref=e58]: USDT
+      - article [ref=e59]:
+        - generic [ref=e60]: PnL realizado
+        - strong [ref=e61]: +0,00 USDT
+        - generic [ref=e62]: Según cuenta Testnet reconciliada
+      - article [ref=e63]:
+        - generic [ref=e64]: Riesgo por operación
+        - strong [ref=e65]: 0,5%
+        - generic [ref=e66]: Límite diario 2%
+      - article [ref=e67]:
+        - generic [ref=e68]: Señal actual
+        - strong [ref=e69]: ESPERAR
+        - generic [ref=e70]: Régimen BAJISTA
+    - generic [ref=e71]:
+      - article [ref=e72]:
+        - generic [ref=e73]:
+          - generic [ref=e74]:
+            - paragraph [ref=e75]: MERCADO
+            - heading [level=2] [ref=e76]:
+              - text: BTCUSDT
+              - emphasis [ref=e77]: 4h
+          - generic [ref=e78]:
+            - strong [ref=e79]: 63.909,70
+            - text: Actualizado 8:41:53 p. m.
+      - complementary [ref=e81]:
+        - generic [ref=e82]:
+          - generic [ref=e83]:
+            - paragraph [ref=e84]: MOTOR EXPLICABLE
+            - heading "Decisión" [level=2] [ref=e85]
+          - generic [ref=e86]: 4/5
+        - generic [ref=e87]: ESPERAR
+        - list [ref=e88]:
+          - listitem [ref=e147]: "Falta: Cierre rompe el mínimo de 20 velas"
+        - generic [ref=e90]:
+          - generic [ref=e91]:
+            - text: Stop calculado
+            - strong [ref=e92]: —
+          - generic [ref=e93]:
+            - text: Objetivo
+            - strong [ref=e94]: —
+        - paragraph [ref=e95]: Las señales se calculan con velas cerradas. Una señal no garantiza una operación rentable.
+    - generic [ref=e96]:
+      - article [ref=e97]:
+        - generic [ref=e99]:
+          - paragraph [ref=e100]: EXPOSICIÓN
+          - heading "Posición" [level=2] [ref=e101]
+        - generic [ref=e102]: No hay posición abierta
+      - article [ref=e103]:
+        - generic [ref=e104]:
+          - generic [ref=e105]:
+            - paragraph [ref=e106]: PRUEBA HISTÓRICA
+            - heading "Backtest rápido" [level=2] [ref=e107]
+          - button "Ejecutar" [ref=e108] [cursor=pointer]
+        - generic [ref=e109]: Usa las últimas 1.000 velas e incluye comisión y deslizamiento.
+    - generic [ref=e110]:
+      - generic [ref=e111]:
+        - generic [ref=e112]:
+          - paragraph [ref=e113]: SEGUNDA OPINIÓN · SIN AUTORIDAD DE EJECUCIÓN
+          - heading "Revisión IA" [level=2] [ref=e114]
+        - generic [ref=e115]:
+          - generic [ref=e116]: No configurada
+          - button "Revisar señal" [disabled] [ref=e117]
+      - generic [ref=e118]: Agrega OPENAI_API_KEY al iniciar el programa. Las reglas continúan funcionando sin IA.
+    - generic [ref=e119]:
+      - generic [ref=e121]:
+        - paragraph [ref=e122]: AUDITORÍA
+        - heading "Eventos y órdenes Testnet" [level=2] [ref=e123]
+      - table [ref=e125]:
+        - rowgroup [ref=e126]:
+          - row [ref=e127]:
+            - columnheader "Fecha UTC" [ref=e148]
+            - columnheader "Evento" [ref=e149]
+            - columnheader "Detalle" [ref=e150]
+        - rowgroup [ref=e131]:
+          - row [ref=e151]:
+            - cell "2026-07-29 01:20:31" [ref=e152]
+            - cell "MARKET_CHANGED" [ref=e153]
+            - 'cell "{\"symbol\":\"BTCUSDT\",\"interval\":\"4h\"}" [ref=e154]'
+          - row [ref=e155]:
+            - cell "2026-07-29 01:19:36" [ref=e156]
+            - cell "MARKET_CHANGED" [ref=e157]
+            - 'cell "{\"symbol\":\"BTCUSDT\",\"interval\":\"1h\"}" [ref=e158]'
+          - row [ref=e159]:
+            - cell "2026-07-29 01:18:28" [ref=e160]
+            - cell "MARKET_CHANGED" [ref=e161]
+            - 'cell "{\"symbol\":\"ETHUSDT\",\"interval\":\"1h\"}" [ref=e162]'
+    - paragraph [ref=e163]: Arma Testnet y verifica la conexión antes de iniciar la estrategia
+  - contentinfo [ref=e144]:
+    - generic [ref=e145]: Aegis Trader · versión educativa
+    - generic [ref=e146]: Modo real bloqueado por diseño

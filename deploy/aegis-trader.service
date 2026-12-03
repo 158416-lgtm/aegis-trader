@@ -1,0 +1,23 @@
+[Unit]
+Description=Aegis Trader (Binance futures + memecoin discovery)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=aegis
+Group=aegis
+WorkingDirectory=/opt/aegis-trader
+# aegis.sh sin argumentos arranca en primer plano y hace exec al python,
+# así systemd controla el proceso real y las señales llegan bien.
+ExecStart=/opt/aegis-trader/aegis.sh
+Restart=on-failure
+RestartSec=10
+# Límite blando de memoria: el bot usa ~50 MB; 1G deja margen de sobra.
+MemoryMax=1G
+# Endurecimiento básico (no rompe la escritura en data/ ni logs/)
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

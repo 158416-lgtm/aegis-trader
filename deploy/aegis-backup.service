@@ -1,0 +1,8 @@
+[Unit]
+Description=Aegis Trader - backup diario de la base SQLite
+
+[Service]
+Type=oneshot
+User=aegis
+Group=aegis
+ExecStart=/opt/aegis-trader/deploy/backup.sh

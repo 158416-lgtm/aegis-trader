@@ -2,9 +2,9 @@ name: memecoin-scan
 
 on:
   schedule:
-    # Repo PÚBLICO => minutos de Actions ILIMITADOS y gratis. Cada 10 min
-    # (el mínimo de GitHub para 'schedule' es 5 min).
-    - cron: "*/10 * * * *"
+    # Repo PÚBLICO => minutos de Actions ILIMITADOS y gratis. Cada 5 min
+    # (el mínimo de GitHub para 'schedule').
+    - cron: "*/5 * * * *"
   workflow_dispatch: {}
 
 # Seguridad: permisos mínimos (solo lectura del repo).
@@ -52,5 +52,11 @@ jobs:
           AEGIS_MEMECOIN_MIN_SCORE: "60"
           AEGIS_MAX_ALERTS: "5"
           AEGIS_MEMECOIN_CHECKS: "6"
-          AEGIS_GHA_FOMO: "0"
+          # FOMO boards activados, pero throttled para no agotar los créditos
+          # gratis (~1.000 llamadas/mes): corre cada 2 h y sin enriquecer tokens.
+          AEGIS_GHA_FOMO: "1"
+          AEGIS_FOMO_ENRICH: "0"
+          AEGIS_FOMO_EVERY_HOURS: "2"
+          # (b) Latido "sigo vivo" cuando no hay alertas: como máximo cada 6 h.
+          AEGIS_HEARTBEAT_HOURS: "6"
         run: python scan_once.py

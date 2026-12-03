@@ -1,0 +1,56 @@
+name: memecoin-scan
+
+on:
+  schedule:
+    # Repo PÚBLICO => minutos de Actions ILIMITADOS y gratis. Cada 10 min
+    # (el mínimo de GitHub para 'schedule' es 5 min).
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+# Seguridad: permisos mínimos (solo lectura del repo).
+permissions:
+  contents: read
+
+# Evita solapamientos si una corrida tarda más que el intervalo.
+concurrency:
+  group: memecoin-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Dependencias
+        run: pip install --no-cache-dir -r requirements.txt
+
+      # Restaura el estado de dedup del run anterior (clave única por run para
+      # poder guardar uno nuevo cada vez; restore-keys trae el más reciente).
+      - name: Restaurar estado de alertas
+        uses: actions/cache@v4
+        with:
+          path: state
+          key: aegis-seen-${{ github.run_id }}
+          restore-keys: |
+            aegis-seen-
+
+      - name: Escanear y alertar a Discord
+        env:
+          # Secretos de GitHub (Settings > Secrets and variables > Actions).
+          AEGIS_ALERT_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          AEGIS_FOMO_API_KEY: ${{ secrets.AEGIS_FOMO_API_KEY }}
+          # Parámetros de escaneo (sin secretos).
+          AEGIS_MEMECOIN_NETWORKS: "solana,bsc,base"
+          AEGIS_MEMECOIN_MIN_SCORE: "60"
+          AEGIS_MAX_ALERTS: "5"
+          AEGIS_MEMECOIN_CHECKS: "6"
+          AEGIS_GHA_FOMO: "0"
+        run: python scan_once.py
